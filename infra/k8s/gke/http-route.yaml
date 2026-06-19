@@ -1,0 +1,22 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: infallible-saha-e93ed98b81-route
+  namespace: apps-dev
+spec:
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: lcnc-gateway
+      namespace: default
+      sectionName: https
+  hostnames:
+    - "cc1fbde45ead-in-south-02.mayson.dev"
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /eu-west-2-backstractelb-b3f4ce-coll-e4b2391aeae94c0489173629e70e3d42
+      backendRefs:
+        - name: infallible-saha-e93ed98b81-srv
+          port: 80

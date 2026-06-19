@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: infallible-saha-e93ed98b81-srv
+  namespace: apps-dev
+spec:
+  selector:
+    app: infallible-saha-e93ed98b81
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP
